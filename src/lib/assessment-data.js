@@ -1,0 +1,546 @@
+export const TRACKS = [
+  {
+    id: "it",
+    name: "IT & Support",
+    short: "IT",
+    icon: "server",
+    accent: "blue",
+    duration: "10 min",
+    blurb: "Service desk practice, networking basics and secure device administration.",
+    skills: ["IT Support", "Networking", "Windows Server", "Cybersecurity Basics", "Helpdesk Operations", "Microsoft 365"],
+    questions: [
+      {
+        id: "it-1",
+        q: "A user in a field office suddenly has no network access after a router restart. What is the best first step?",
+        options: [
+          "Reinstall the operating system",
+          "Check the physical link and confirm the device has a valid IP address",
+          "Replace the network switch",
+          "Reset the user's domain password",
+        ],
+        answer: 1,
+        explain:
+          "Start with the layer that changed: confirm the cable or Wi-Fi link, then the address. Reinstalling or replacing hardware skips diagnosis.",
+      },
+      {
+        id: "it-2",
+        q: "Which port does HTTPS use by default?",
+        options: ["21", "80", "443", "3389"],
+        answer: 2,
+        explain: "HTTPS runs on TCP 443. Port 80 is plain HTTP, 21 is FTP and 3389 is RDP.",
+      },
+      {
+        id: "it-3",
+        q: "What is the safest approach to shared administrative access in a small office?",
+        options: [
+          "One admin password written in a shared notebook",
+          "Named admin accounts with multi-factor authentication and a password manager",
+          "Give every user local admin rights",
+          "Disable logging to improve performance",
+        ],
+        answer: 1,
+        explain:
+          "Named accounts keep actions attributable, MFA blocks stolen passwords, and a password manager removes the notebook.",
+      },
+      {
+        id: "it-4",
+        q: "A laptop is very slow and the disk is almost full. What should you do first?",
+        options: [
+          "Replace the laptop",
+          "Clear temporary files and review the largest folders before deciding",
+          "Reinstall all applications",
+          "Defragment the drive for three hours",
+        ],
+        answer: 1,
+        explain: "Confirm what is consuming space before destructive action. Most slow laptops recover with cleanup.",
+      },
+      {
+        id: "it-5",
+        q: "What does a UPS protect against?",
+        options: [
+          "Malware infection",
+          "Power interruptions and voltage spikes",
+          "Weak Wi-Fi signal",
+          "Expired SSL certificates",
+        ],
+        answer: 1,
+        explain: "A UPS gives short-term power and surge protection, which matters where the grid is unstable.",
+      },
+    ],
+    practical: {
+      title: "Field office onboarding",
+      brief:
+        "Twenty new staff join a field office in two weeks. Bandwidth is limited and half of them have never used a managed device.",
+      prompt:
+        "Describe your 30-minute IT induction. Cover what you set up before day one, what you teach in the session, and how you verify each person's access actually works.",
+      rubric: [
+        "Named the accounts and devices prepared before day one",
+        "Sequenced the induction session",
+        "Covered security or data protection basics",
+        "Explained how access is verified, not assumed",
+      ],
+    },
+  },
+  {
+    id: "software",
+    name: "Software Development",
+    short: "Software",
+    icon: "code",
+    accent: "violet",
+    duration: "12 min",
+    blurb: "Web fundamentals, data modelling and shipping reliable features.",
+    skills: ["JavaScript", "React", "Node.js", "Databases", "Git & CI", "API Design"],
+    questions: [
+      {
+        id: "sw-1",
+        q: "Which HTTP status code means the request was not authenticated?",
+        options: ["200", "401", "403", "404"],
+        answer: 1,
+        explain: "401 means authentication is missing or invalid. 403 means authenticated but not allowed.",
+      },
+      {
+        id: "sw-2",
+        q: "In React, what is the purpose of the cleanup function returned from useEffect?",
+        options: [
+          "To style the component after render",
+          "To cancel subscriptions or timers before the effect runs again or the component unmounts",
+          "To force a re-render",
+          "To cache the component state",
+        ],
+        answer: 1,
+        explain: "Cleanup prevents duplicated listeners and memory leaks when dependencies change or the component unmounts.",
+      },
+      {
+        id: "sw-3",
+        q: "Which SQL approach finds duplicate email addresses in a users table?",
+        options: [
+          "SELECT email FROM users ORDER BY email",
+          "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1",
+          "SELECT DISTINCT email FROM users",
+          "DELETE FROM users WHERE email IS NULL",
+        ],
+        answer: 1,
+        explain: "Grouping by email and filtering with HAVING exposes the duplicates.",
+      },
+      {
+        id: "sw-4",
+        q: "What is the main trade-off of adding a database index?",
+        options: [
+          "Faster reads, slower writes and more storage",
+          "Faster writes, slower reads",
+          "No trade-off at all",
+          "It removes the need for backups",
+        ],
+        answer: 0,
+        explain: "Indexes speed up lookups but must be maintained on every write, which costs time and disk.",
+      },
+      {
+        id: "sw-5",
+        q: "Which Git command creates a new branch and switches to it?",
+        options: ["git merge feature", "git switch -c feature", "git branch -d feature", "git rebase feature"],
+        answer: 1,
+        explain: "`git switch -c feature` (or `git checkout -b feature`) creates and checks out the branch.",
+      },
+    ],
+    practical: {
+      title: "Offline-first case registration",
+      brief:
+        "Field staff register protection cases where connectivity drops for hours. Nothing may be lost, and duplicates must be avoided.",
+      prompt:
+        "Describe how you would build the form and its data layer. Cover the data model, how records sync when the connection returns, how you detect duplicates, and one failure case you would test.",
+      rubric: [
+        "Described the record structure and a client-generated identifier",
+        "Explained queueing and retry on reconnection",
+        "Addressed duplicate prevention or reconciliation",
+        "Named a specific failure scenario and how to test it",
+      ],
+    },
+  },
+  {
+    id: "engineering",
+    name: "Engineering & Construction",
+    short: "Engineering",
+    icon: "hardhat",
+    accent: "amber",
+    duration: "12 min",
+    blurb: "Structural safety, site supervision and humanitarian shelter works.",
+    skills: ["AutoCAD", "Structural Analysis", "Site Supervision", "Project Planning", "Health & Safety", "Technical Documentation"],
+    questions: [
+      {
+        id: "en-1",
+        q: "A factor of safety of 2.5 means:",
+        options: [
+          "The structure can carry 2.5 times the design load before failure",
+          "The structure is 2.5 metres tall",
+          "The material costs 2.5 times the estimate",
+          "The load is reduced by 2.5%",
+        ],
+        answer: 0,
+        explain: "Factor of safety compares ultimate capacity with the expected design load.",
+      },
+      {
+        id: "en-2",
+        q: "A concrete cube test primarily measures:",
+        options: ["Tensile strength", "Compressive strength", "Permeability", "Thermal conductivity"],
+        answer: 1,
+        explain: "Cubes are crushed to establish compressive strength at a given curing age.",
+      },
+      {
+        id: "en-3",
+        q: "A revised drawing arrives on site mid-pour. What should the site engineer do?",
+        options: [
+          "Continue and adjust later",
+          "Pause the affected work and confirm intent with the engineer of record",
+          "Apply the change verbally to save time",
+          "Ignore it until the next inspection",
+        ],
+        answer: 1,
+        explain: "Unauthorised changes create safety and liability risk. Confirm in writing before continuing.",
+      },
+      {
+        id: "en-4",
+        q: "Which issue most often undermines temporary shelters in the rainy season?",
+        options: ["Paint finish", "Inadequate site drainage and foundations", "Window size", "Interior lighting"],
+        answer: 1,
+        explain: "Water at the base destroys structures faster than almost anything else.",
+      },
+      {
+        id: "en-5",
+        q: "Stress is measured in:",
+        options: ["Newtons per square millimetre (N/mm²)", "Kilograms", "Metres per second", "Litres"],
+        answer: 0,
+        explain: "Stress is force per area; N/mm² is equivalent to MPa.",
+      },
+    ],
+    practical: {
+      title: "Flood-prone shelter site",
+      brief:
+        "A planned shelter site floods every rainy season, affecting 600 households. You have one month before the rains.",
+      prompt:
+        "Outline your site assessment approach and three mitigation measures. For each measure, state the trade-off you accept.",
+      rubric: [
+        "Described how you would assess levels, drainage and soil",
+        "Gave three concrete mitigation measures",
+        "Stated a cost, time or durability trade-off for each",
+        "Included how the works would be supervised or verified",
+      ],
+    },
+  },
+  {
+    id: "healthcare",
+    name: "Healthcare & Nursing",
+    short: "Healthcare",
+    icon: "stethoscope",
+    accent: "emerald",
+    duration: "11 min",
+    blurb: "Clinical judgement, triage and infection control in low-resource settings.",
+    skills: ["Clinical Assessment", "Patient Care", "Infection Control", "Triage", "Health Education", "Medical Records"],
+    questions: [
+      {
+        id: "hc-1",
+        q: "A patient develops swelling of the lips, wheeze and falling blood pressure minutes after an injection. What is the priority action?",
+        options: [
+          "Give oral antihistamine and observe",
+          "Give intramuscular adrenaline and call for emergency support",
+          "Document the reaction and continue monitoring",
+          "Send the patient home with advice",
+        ],
+        answer: 1,
+        explain: "This is anaphylaxis. Intramuscular adrenaline is the first-line treatment, alongside airway support.",
+      },
+      {
+        id: "hc-2",
+        q: "The single most effective measure to prevent healthcare-associated infection is:",
+        options: ["Antibiotic prophylaxis", "Hand hygiene at the WHO moments", "Wearing gloves at all times", "Daily floor cleaning"],
+        answer: 1,
+        explain: "Hand hygiene remains the highest-impact intervention; gloves do not replace it.",
+      },
+      {
+        id: "hc-3",
+        q: "In a mass casualty triage, which colour is assigned to a patient needing immediate life-saving intervention?",
+        options: ["Green", "Yellow", "Red", "Black"],
+        answer: 2,
+        explain: "Red means immediate. Yellow is delayed, green is minor, black is deceased or expectant.",
+      },
+      {
+        id: "hc-4",
+        q: "Which set of signs best suggests moderate dehydration in a young child?",
+        options: [
+          "Sunken eyes, reduced skin turgor, lethargy",
+          "Warm hands and normal urine output",
+          "Increased appetite",
+          "A mild rash on the arms",
+        ],
+        answer: 0,
+        explain: "These are classic dehydration signs and guide oral rehydration and referral decisions.",
+      },
+      {
+        id: "hc-5",
+        q: "A colleague asks for details about a patient they are not treating. You should:",
+        options: [
+          "Share the full file to be helpful",
+          "Share only what is necessary for their clinical role, with a need-to-know basis",
+          "Post an anonymised summary in a group chat",
+          "Refuse all communication permanently",
+        ],
+        answer: 1,
+        explain: "Confidentiality allows sharing only for direct care or a legal duty, on a need-to-know basis.",
+      },
+    ],
+    practical: {
+      title: "Two nurses, forty patients",
+      brief:
+        "A mobile clinic has two nurses. Forty patients arrive within one hour, including two children with fever and one adult with chest pain.",
+      prompt:
+        "Describe how you run the next hour: triage, task allocation, escalation and documentation. Name the triggers that make you refer a patient onward.",
+      rubric: [
+        "Applied a recognised triage approach",
+        "Allocated roles between the two nurses",
+        "Named specific escalation or referral triggers",
+        "Addressed documentation under time pressure",
+      ],
+    },
+  },
+  {
+    id: "education",
+    name: "Education & Teaching",
+    short: "Education",
+    icon: "graduation",
+    accent: "sky",
+    duration: "11 min",
+    blurb: "Curriculum design, classroom practice and safeguarding in displacement settings.",
+    skills: ["Curriculum Design", "Classroom Management", "Lesson Planning", "Assessment & Feedback", "Child Protection", "Inclusive Education"],
+    questions: [
+      {
+        id: "ed-1",
+        q: "Backward design begins with:",
+        options: [
+          "Choosing a textbook",
+          "Defining the learning outcomes learners must achieve",
+          "Arranging the classroom",
+          "Writing the final exam",
+        ],
+        answer: 1,
+        explain: "Start from the outcome, then design evidence of learning, then plan instruction.",
+      },
+      {
+        id: "ed-2",
+        q: "The main purpose of formative assessment is to:",
+        options: [
+          "Rank learners",
+          "Adjust teaching while learning is still happening",
+          "Replace summative exams",
+          "Report to donors",
+        ],
+        answer: 1,
+        explain: "Formative assessment informs the next lesson; it is not primarily a grading tool.",
+      },
+      {
+        id: "ed-3",
+        q: "In a class of 60 learners with very different levels, the strongest first move is:",
+        options: [
+          "Teach to the middle and move on",
+          "Use tiered tasks and flexible small groups with the same core objective",
+          "Only teach the strongest students",
+          "Reduce the curriculum by half",
+        ],
+        answer: 1,
+        explain: "Same objective, different entry points keeps the class together while meeting varied needs.",
+      },
+      {
+        id: "ed-4",
+        q: "A learner discloses abuse to you. What should you do?",
+        options: [
+          "Investigate the allegation yourself",
+          "Listen, reassure, record factually and report to the safeguarding focal point",
+          "Confront the family immediately",
+          "Keep it confidential between the two of you",
+        ],
+        answer: 1,
+        explain: "Follow the safeguarding referral pathway. Do not investigate or promise secrecy.",
+      },
+      {
+        id: "ed-5",
+        q: "Scaffolding in teaching means:",
+        options: [
+          "Permanent simplification of the curriculum",
+          "Temporary support that is gradually removed as competence grows",
+          "Grouping learners by age only",
+          "Testing learners without warning",
+        ],
+        answer: 1,
+        explain: "Scaffolds are temporary structures that fade as the learner takes over.",
+      },
+    ],
+    practical: {
+      title: "Catch-up literacy plan",
+      brief:
+        "Thirty learners aged 9–12 have missed two years of schooling. You have two weeks and limited materials.",
+      prompt:
+        "Design the two-week plan: the baseline you check, the daily structure, how you group learners, and how you show progress by day ten.",
+      rubric: [
+        "Included a baseline check before teaching",
+        "Gave a realistic daily structure",
+        "Explained grouping or differentiation",
+        "Defined evidence of progress by the end",
+      ],
+    },
+  },
+  {
+    id: "business",
+    name: "Business & Programme Management",
+    short: "Business",
+    icon: "briefcase",
+    accent: "orange",
+    duration: "12 min",
+    blurb: "Programme cycles, results frameworks, stakeholder work and reporting.",
+    skills: [
+      "Programme Management",
+      "Stakeholder Engagement",
+      "Monitoring & Evaluation",
+      "Data Analysis",
+      "Proposal Writing",
+      "Budget Tracking",
+      "Reporting",
+    ],
+    questions: [
+      {
+        id: "bu-1",
+        q: "In a logframe, indicators belong with:",
+        options: ["Activities only", "Results at output, outcome and impact level", "The budget narrative", "Staff job descriptions"],
+        answer: 1,
+        explain: "Each result level needs an indicator, a means of verification and assumptions.",
+      },
+      {
+        id: "bu-2",
+        q: "A well-written indicator should be:",
+        options: ["Broad and aspirational", "Specific, measurable, achievable, relevant and time-bound", "Written only for donors", "Collected once at the end"],
+        answer: 1,
+        explain: "SMART indicators can actually be measured and reported against.",
+      },
+      {
+        id: "bu-3",
+        q: "Which tool best maps stakeholders by influence and interest?",
+        options: ["Gantt chart", "Power–interest grid", "Risk register", "Cash flow statement"],
+        answer: 1,
+        explain: "The power–interest grid sets engagement strategy per group.",
+      },
+      {
+        id: "bu-4",
+        q: "At month nine a budget line is 15% overspent. Your first action is:",
+        options: [
+          "Silently move money from another line",
+          "Analyse the drivers, document them and agree a corrective plan with the budget holder",
+          "Stop all spending",
+          "Wait for the final report",
+        ],
+        answer: 1,
+        explain: "Understand, document, then agree a compliant reallocation with the budget holder.",
+      },
+      {
+        id: "bu-5",
+        q: "A theory of change explains:",
+        options: [
+          "The office layout",
+          "How activities lead to outcomes and why that logic holds",
+          "The staff roster",
+          "The procurement plan",
+        ],
+        answer: 1,
+        explain: "It makes the causal logic and assumptions explicit, which is what reviewers test.",
+      },
+    ],
+    practical: {
+      title: "Youth skills results framework",
+      brief:
+        "A 12-month project supports 400 displaced youth into paid work. You must present a one-page results framework.",
+      prompt:
+        "Write the outcome statement, two SMART indicators, the means of verification for each, and one key assumption that could break the logic.",
+      rubric: [
+        "Outcome statement names the change and the group",
+        "Two indicators are measurable and time-bound",
+        "Means of verification are realistic and named",
+        "Named a genuine assumption with its risk",
+      ],
+    },
+  },
+  {
+    id: "finance",
+    name: "Finance & Grants",
+    short: "Finance",
+    icon: "calculator",
+    accent: "rose",
+    duration: "11 min",
+    blurb: "Donor compliance, reporting controls and audit readiness.",
+    skills: ["Financial Reporting", "Budgeting", "Grants Compliance", "Audit Preparation", "Excel Modelling", "Procurement Basics"],
+    questions: [
+      {
+        id: "fi-1",
+        q: "Segregation of duties primarily protects against:",
+        options: ["Currency fluctuation", "Error and fraud by a single person controlling a whole transaction", "Late reporting", "Inflation"],
+        answer: 1,
+        explain: "Splitting authorisation, payment and reconciliation removes single-person control.",
+      },
+      {
+        id: "fi-2",
+        q: "Under accrual accounting, an expense is recorded when:",
+        options: ["The invoice is paid", "The cost is incurred, regardless of payment date", "The budget is approved", "The year ends"],
+        answer: 1,
+        explain: "Accrual matches costs to the period they relate to.",
+      },
+      {
+        id: "fi-3",
+        q: "Donor-restricted funds must be:",
+        options: [
+          "Pooled with unrestricted funds for flexibility",
+          "Spent only for the agreed purpose and tracked separately",
+          "Invested in the stock market",
+          "Returned if unspent within a month",
+        ],
+        answer: 1,
+        explain: "Restricted funds require separate tracking and compliance with the agreement.",
+      },
+      {
+        id: "fi-4",
+        q: "Which set best supports a payment?",
+        options: [
+          "A verbal approval and a sticky note",
+          "Approved invoice, goods or service evidence, and correct coding",
+          "A bank statement alone",
+          "An email from any staff member",
+        ],
+        answer: 1,
+        explain: "Audit-ready payments carry approval, evidence of delivery and correct coding.",
+      },
+      {
+        id: "fi-5",
+        q: "Burn rate in grant management describes:",
+        options: [
+          "The speed of spending against the budget over time",
+          "The interest earned on reserves",
+          "The number of staff leaving",
+          "The cost of audit fees",
+        ],
+        answer: 0,
+        explain: "Burn rate reveals whether delivery and spending are on track.",
+      },
+    ],
+    practical: {
+      title: "Month nine reforecast",
+      brief:
+        "A donor budget shows 8% overspend on travel and 12% underspend on training at month nine. The grant ends in three months.",
+      prompt:
+        "Set out your corrective actions, what you would document, and how you would report this to the donor without breaching the agreement.",
+      rubric: [
+        "Diagnosed the drivers before moving money",
+        "Proposed compliant reallocation within allowed flexibility",
+        "Described the documentation and approvals",
+        "Explained donor communication and timing",
+      ],
+    },
+  },
+];
+
+export function getTrack(trackId) {
+  return TRACKS.find((track) => track.id === trackId) ?? null;
+}
